@@ -61,7 +61,7 @@ của website — hãy dùng Cách 1.
 |---|---|---|---|
 | Sinh viên | `sv@anatomar.vn` | `123456` | Học, bản đồ, luyện tập, tiến độ cá nhân (có sẵn dữ liệu mẫu) |
 | Giảng viên | `gv@anatomar.vn` | `123456` | Dashboard, xem tiến độ sinh viên, sửa mô tả bài học, quản lý câu hỏi |
-| Quản Trị Viên |
+
 Trang đăng nhập có nút **điền nhanh** hai tài khoản này. Khách chưa đăng nhập vẫn học và
 luyện tập được (tiến độ lưu tạm dưới khóa `guest`).
 
@@ -159,7 +159,7 @@ server.js               Server tĩnh Node tối giản (tùy chọn, xem Cách 3
 
 **Thay / thêm model `.glb` khác**
 1. Đặt file vào `assets/models/` (ví dụ `assets/models/heart.glb`).
-2. Khai báo trong bảng `SPECS` của `js/modules/models3d.js`: `url`, tên hiển thị, `height`
+2. Khai báo trong bảng `SPECS` của `js/shared/models3d.js`: `url`, tên hiển thị, `height`
    (chiều cao chuẩn để `Engine3D.fitModel` căn tỉ lệ), `centerY`, `recolor`, `ghost`.
    Trang **Tim 3D** đọc riêng `modelUrl` trong `js/data/heart3d.js`.
 3. Muốn gắn điểm nóng: đặt tên node/mesh trong model theo từ khóa có thật (ví dụ
@@ -387,3 +387,34 @@ chỉ cần copy nguyên thư mục này lên, không cần bước build.
 - **Đúng/sai y khoa của từng nội dung**: cần giảng viên chuyên ngành duyệt.
 
 
+## Đề xuất học liệu từ khách
+
+Chạy `npm start` trong thư mục BTL và mở địa chỉ máy chủ hiển thị. Khách có thể gửi đề xuất học liệu, bài học hoặc hệ cơ quan đến giảng viên, quản trị viên hoặc cả hai. Hai vai trò xem mục **Đề xuất từ khách** trong bảng điều khiển tương ứng.
+
+Máy chủ lưu đề xuất trong `.data/suggestions.json`. Khi mở trực tiếp `index.html`, đề xuất chỉ lưu trong trình duyệt. Các máy dùng máy chủ tĩnh khác cần hỗ trợ API của `server.js` để gửi đề xuất.
+
+Tài khoản và tiến độ của ứng dụng hiện vẫn lưu trong trình duyệt. Máy chủ đề xuất chưa xác thực vai trò phía máy chủ.
+## Danh mục dữ liệu và CRUD
+
+Chạy `npm start` trong thư mục BTL. Trong bảng điều khiển của giảng viên hoặc quản trị viên, mở **Biên soạn dữ liệu** để thêm, xem, sửa và xóa hệ cơ quan, cơ quan, mô hình, câu hỏi và Flashcard. Thay đổi qua máy chủ được ghi vào `db.json`. Nếu dùng máy chủ tĩnh hoặc mở tệp trực tiếp, thay đổi chỉ lưu trong trình duyệt.
+
+Mục **Tiến độ & đánh giá** của giảng viên cho phép ghi nhận, sửa và xóa từng kết quả trắc nghiệm của sinh viên có dữ liệu trong trình duyệt. Sinh viên đánh dấu hoặc bỏ dấu Flashcard đã thuộc trong trang Flashcard.
+
+Tài khoản và tiến độ cá nhân vẫn lưu trong trình duyệt. Quản trị viên có thể dùng **Xuất db.json** để tải bản chụp gồm học liệu, hồ sơ và tiến độ hiện có trong trình duyệt, không gồm mật khẩu. Các bản ghi người dùng và tiến độ có sẵn trong `db.json` ban đầu là dữ liệu mẫu.
+
+Lệnh `node scripts/build-catalog.cjs` tạo lại `db.json` từ học liệu nguồn. Lệnh này ghi đè các chỉnh sửa đã lưu trong tệp, vì vậy hãy sao lưu trước khi chạy.
+## Cấu trúc tệp theo vai trò
+
+```text
+js/
+  visitor/     Trang chủ khách, đăng nhập và đăng ký
+  student/     Trắc nghiệm và Flashcard
+  teacher/     Bảng điều khiển giảng viên
+  admin/       Bảng điều khiển quản trị viên
+  shared/      Mô hình 3D, bài học, dữ liệu, tài khoản và chức năng dùng chung
+  data/        Dữ liệu học liệu gốc
+  vendor/      Thư viện 3D
+  main.js      Khởi động và điều hướng
+```
+
+Các tệp dùng cho nhiều vai trò nằm trong `shared`. Tệp CSS, mô hình và máy chủ giữ ở các thư mục tương ứng của dự án.
